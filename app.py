@@ -8,6 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
 
+
 st.set_page_config(
     page_title="Customer Churn Prediction",
     page_icon="📊",
@@ -15,10 +16,12 @@ st.set_page_config(
 )
 
 st.title("📊 Customer Churn Prediction")
+
 st.write(
     "Predict whether a customer is likely to leave using "
     "the Random Forest model from the Colab notebook."
 )
+
 
 FEATURES = [
     "age",
@@ -33,6 +36,7 @@ FEATURES = [
 
 
 def clean_dataset(raw):
+
     df = raw.copy()
     df.columns = df.columns.astype(str).str.strip()
 
@@ -150,8 +154,10 @@ def clean_dataset(raw):
     return df, X, y
 
 
-@st.cache_data
+# Cache the trained model and dataset
+@st.cache_resource
 def fit_model(csv_bytes):
+
     raw = pd.read_csv(BytesIO(csv_bytes))
 
     cleaned, X, y = clean_dataset(raw)
@@ -294,6 +300,7 @@ with right:
 
 
 st.divider()
+
 
 # Prediction form
 st.subheader("Predict Churn for a New Customer")
